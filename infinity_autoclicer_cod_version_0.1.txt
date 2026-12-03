@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌌 COSMIC CLICKER: INFINITY 🌌</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.0.0/index.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  
+  :root {
+    --accent1: #ff00ff;
+    --accent2: #00ffff;
+    --gold: #ffd700;
+    --danger: #ff4757;
+  }
+  
+  html, body { overflow-x: hidden; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    position: relative;
+  }
+  
+  /* Анимированный космический фон */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: 
+      radial-gradient(ellipse at 20% 30%, rgba(120, 0, 200, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(0, 150, 255, 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 0, 150, 0.2) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0020 0%, #000 100%);
+    animation: bgShift 30s ease-in-out infinite alternate;
+  }
+  
+  @keyframes bgShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(60deg); }
+  }
+  
+  .stars-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: 
+      radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+      radial-gradient(2px 2px at 30% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 70% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 15% 85%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 15%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 85% 55%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 45%, #fff, transparent),
+      radial-gradient(2px 2px at 65% 25%, #fff, transparent);
+    background-size: 100% 100%;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  
+  @keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+  
+  .nebula {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    z-index: -1;
+    animation: floatNebula 40s ease-in-out infinite;
+  }
+  
+  .nebula1 { background: #ff00ff; top: -200px; left: -200px; }
+  .nebula2 { background: #00ffff; bottom: -200px; right: -200px; animation-delay: -20s; }
+  
+  @keyframes floatNebula {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(100px, 50px) scale(1.2); }
+  }
+  
+  .container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 15px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 10px 0 15px;
+  }
+  
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ffd700, #ff00ff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 4s linear infinite;
+    letter-spacing: 4px;
+    font-weight: 900;
+  }
+  
+  @keyframes shine {
+    to { background-position: 300% center; }
+  }
+  
+  /* Верхняя панель статистики */
+  .top-stats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  
+  .stat-pill {
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .stat-pill .label { color: rgba(255,255,255,0.6); }
+  .stat-pill .value { font-weight: 700; font-family: 'Orbitron', sans-serif; }
+  .stat-pill.gold .value { color: var(--gold); }
+  .stat-pill.cyan .value { color: var(--accent2); }
+  .stat-pill.pink .value { color: var(--accent1); }
+  .stat-pill.red .value { color: var(--danger); }
+  
+  /* Полоска уровня */
+  .level-bar-wrap {
+    max-width: 500px;
+    margin: 12px auto 0;
+    position: relative;
+  }
+  
+  .level-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    color: rgba(255,255,255,0.7);
+  }
+  
+  .level-info strong { color: var(--gold); font-family: 'Orbitron', sans-serif; }
+  
+  .level-bar {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .level-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ffd700);
+    background-size: 200% 100%;
+    animation: shine 2s linear infinite;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+  }
+  
+  /* MAIN GRID */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  
+  @media (max-width: 1100px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  
+  .panel {
+    background: rgba(20, 10, 40, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 18px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  
+  .panel-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+  }
+  
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .tab {
+    flex: 1;
+    min-width: 70px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+  }
+  
+  .tab:hover { background: rgba(255,255,255,0.1); }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3));
+    border-color: var(--accent1);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+  }
+  
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  
+  /* CLICKER CENTER */
+  .clicker-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 550px;
+    position: relative;
+  }
+  
+  .coin-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+    font-weight: 900;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+  }
+  
+  .coin-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  
+  .click-area {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 10px 0;
+  }
+  
+  .click-canvas {
+    position: absolute;
+    inset: -50px;
+    pointer-events: none;
+    z-index: 5;
+  }
+  
+  .click-btn {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s ease;
+    overflow: hidden;
+    z-index: 2;
+  }
+  
+  .click-btn .btn-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10rem;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.5));
+    transition: transform 0.2s;
+  }
+  
+  .click-btn:active .btn-inner { transform: scale(0.9); }
+  
+  .click-btn::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff00ff, #00ffff, #ffd700, #ff00ff);
+    z-index: -1;
+    animation: rotate 3s linear infinite;
+    filter: blur(15px);
+    opacity: 0.8;
+  }
+  
+  .click-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--btn-color1, #ff6ec7), var(--btn-color2, #c724b1) 40%, var(--btn-color3, #7a1a6e) 100%);
+    z-index: -1;
+    box-shadow: 
+      0 0 60px var(--btn-glow, rgba(255, 0, 255, 0.5)),
+      inset 0 -15px 40px rgba(0,0,0,0.5),
+      inset 0 15px 40px rgba(255,255,255,0.2);
+  }
+  
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  
+  .click-btn.fever::before {
+    background: conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #ff00ff, #ff0000);
+    animation: rotate 0.5s linear infinite;
+    opacity: 1;
+    filter: blur(20px);
+  }
+  
+  .per-click-info {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+  }
+  
+  .per-click-info strong { color: var(--accent2); font-size: 1.1rem; font-family: 'Orbitron', sans-serif; }
+  
+  /* Комбо */
+  .combo-display {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    text-align: right;
+    font-family: 'Orbitron', sans-serif;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .combo-display.active { opacity: 1; }
+  
+  .combo-count {
+    font-size: 2rem;
+    color: var(--danger);
+    text-shadow: 0 0 20px var(--danger);
+    font-weight: 900;
+  }
+  
+  .combo-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; }
+  
+  .combo-mult {
+    font-size: 1rem;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  
+  /* Boss */
+  .boss-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 200px;
+    display: none;
+  }
+  
+  .boss-container.active { display: block; animation: bossAppear 0.5s ease; }
+  
+  @keyframes bossAppear {
+    from { transform: scale(0) rotate(-180deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  
+  .boss-avatar {
+    font-size: 3rem;
+    text-align: center;
+    animation: bossShake 0.5s ease-in-out infinite;
+  }
+  
+  @keyframes bossShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-2deg); }
+    75% { transform: translateX(3px) rotate(2deg); }
+  }
+  
+  .boss-name {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--danger);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  
+  .boss-hp-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 4px;
+    border: 1px solid var(--danger);
+  }
+  
+  .boss-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+    transition: width 0.2s;
+  }
+  
+  .boss-reward {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  
+  /* Fever bar */
+  .fever-bar-wrap {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 15px;
+  }
+  
+  .fever-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 3px;
+  }
+  
+  .fever-label strong { color: #ff4757; }
+  
+  .fever-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 71, 87, 0.3);
+  }
+  
+  .fever-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff0000, #ffff00);
+    background-size: 200% 100%;
+    animation: shine 1s linear infinite;
+    transition: width 0.2s;
+    box-shadow: 0 0 10px #ff4757;
+  }
+  
+  /* UPGRADES */
+  .upgrade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  
+  .upgrade-list::-webkit-scrollbar { width: 6px; }
+  .upgrade-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+  .upgrade-list::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent1), var(--accent2)); border-radius: 10px; }
+  
+  .upgrade {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .upgrade:hover:not(.disabled) {
+    background: rgba(255, 0, 255, 0.1);
+    border-color: rgba(255, 0, 255, 0.4);
+    transform: translateX(3px);
+  }
+  
+  .upgrade.disabled { opacity: 0.4; cursor: not-allowed; }
+  .upgrade.maxed { opacity: 0.6; border-color: var(--gold); }
+  .upgrade.maxed .upgrade-cost { color: var(--gold); }
+  
+  .upgrade-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+  }
+  
+  .upgrade-info h3 { font-size: 0.9rem; margin-bottom: 2px; }
+  .upgrade-info p { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .upgrade-level { font-size: 0.7rem; color: var(--accent2); font-weight: 600; margin-top: 2px; }
+  
+  .upgrade-cost {
+    text-align: right;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  
+  /* SKINS */
+  .skins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+  }
+  
+  .skin {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  
+  .skin:hover { transform: scale(1.05); border-color: var(--accent1); }
+  .skin.active { border-color: var(--gold); box-shadow: 0 0 15px var(--gold); }
+  .skin.locked { filter: grayscale(1) opacity(0.4); }
+  .skin.locked::after {
+    content: '🔒';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.8rem;
+  }
+  
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 6px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .achievement {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: help;
+    position: relative;
+    transition: all 0.3s;
+    filter: grayscale(1) opacity(0.3);
+  }
+  
+  .achievement.unlocked {
+    filter: none;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 0, 255, 0.2));
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  }
+  
+  .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    background: rgba(0,0,0,0.95);
+    border: 1px solid var(--accent1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+    z-index: 100;
+    pointer-events: none;
+  }
+  
+  .achievement:hover .tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-10px); }
+  
+  /* PRESTIGE */
+  .prestige-box {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 0, 255, 0.1));
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .prestige-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  
+  .prestige-info {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  
+  .prestige-info strong { color: var(--gold); }
+  
+  .prestige-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  
+  .prestige-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+  }
+  
+  .prestige-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  /* EVENT BANNER */
+  .event-banner {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.95), rgba(0, 255, 255, 0.95));
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 10px 40px rgba(255, 0, 255, 0.5);
+    z-index: 500;
+    display: none;
+    animation: eventPulse 1s ease-in-out infinite;
+  }
+  
+  .event-banner.active { display: block; }
+  
+  @keyframes eventPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+  }
+  
+  /* GOLDEN COIN */
+  .golden-coin {
+    position: fixed;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff700, #ffaa00);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+    cursor: pointer;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    animation: goldenFloat 2s ease-in-out infinite;
+  }
+  
+  @keyframes goldenFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+  }
+  
+  /* FLOATING NUMBERS */
+  .float-number {
+    position: fixed;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--gold);
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    animation: floatUp 1.2s ease-out forwards;
+    z-index: 100;
+  }
+  
+  .float-number.crit {
+    color: #ff00ff;
+    font-size: 2.2rem;
+    text-shadow: 0 0 20px #ff00ff;
+  }
+  
+  .float-number.fever {
+    color: #ff4757;
+    font-size: 2rem;
+    text-shadow: 0 0 20px #ff4757;
+  }
+  
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-150px) scale(1.5); }
+  }
+  
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.95), rgba(255, 100, 0, 0.95));
+    color: #000;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.5);
+    animation: slideIn 0.4s ease, slideOut 0.4s ease 2.6s forwards;
+    z-index: 1000;
+    max-width: 300px;
+    font-size: 0.9rem;
+  }
+  
+  @keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes slideOut {
+    to { transform: translateX(400px); opacity: 0; }
+  }
+  
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+  
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  .modal {
+    background: linear-gradient(135deg, #1a0b2e, #0a0515);
+    border: 1px solid var(--accent1);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 60px rgba(255, 0, 255, 0.4);
+  }
+  
+  .modal h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent1);
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .modal-close {
+    float: right;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+  }
+  
+  .stat-row span:last-child { color: var(--gold); font-weight: 700; font-family: 'Orbitron', sans-serif; }
+  
+  .bottom-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .action-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+  }
+  
+  .action-btn:hover {
+    background: rgba(255, 0, 255, 0.2);
+    border-color: var(--accent1);
+    transform: translateY(-2px);
+  }
+  
+  .action-btn.danger { border-color: var(--danger); color: var(--danger); }
+  .action-btn.danger:hover { background: rgba(255, 71, 87, 0.2); }
+  
+  /* Screen shake */
+  .shake { animation: shake 0.3s; }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-5px, 3px); }
+    40% { transform: translate(5px, -3px); }
+    60% { transform: translate(-3px, -5px); }
+    80% { transform: translate(3px, 5px); }
+  }
+  
+  /* Level up flash */
+  .level-up-flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent 70%);
+    pointer-events: none;
+    z-index: 999;
+    animation: flashOut 1s ease-out forwards;
+  }
+  
+  @keyframes flashOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="stars-layer"></div>
+<div class="nebula nebula1"></div>
+<div class="nebula nebula2"></div>
+
+<div class="event-banner" id="eventBanner"></div>
+
+<div class="container">
+  <header>
+    <h1>🌌 COSMIC CLICKER: INFINITY 🌌</h1>
+    <div class="top-stats">
+      <div class="stat-pill gold"><span class="label">💎</span><span class="value" id="coinDisplay">0</span></div>
+      <div class="stat-pill cyan"><span class="label">⚡/сек</span><span class="value" id="perSecond">0</span></div>
+      <div class="stat-pill pink"><span class="label">👆/клик</span><span class="value" id="perClickDisplay">1</span></div>
+      <div class="stat-pill red"><span class="label">🎯 Крит</span><span class="value" id="critChance">0%</span></div>
+      <div class="stat-pill gold"><span class="label">⭐ Престиж</span><span class="value" id="prestigeDisplay">0</span></div>
+    </div>
+    
+    <div class="level-bar-wrap">
+      <div class="level-info">
+        <span>Уровень <strong id="levelDisplay">1</strong></span>
+        <span id="xpDisplay">0 / 100 XP</span>
+      </div>
+      <div class="level-bar">
+        <div class="level-fill" id="levelFill" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- LEFT: Click upgrades + Skins -->
+    <div class="panel">
+      <div class="tabs">
+        <div class="tab active" data-tab="click">⚡ Клик</div>
+        <div class="tab" data-tab="skins">🎨 Скины</div>
+        <div class="tab" data-tab="power">💪 Сила</div>
+      </div>
+      
+      <div class="tab-content active" id="tab-click">
+        <div class="upgrade-list" id="clickUpgrades"></div>
+      </div>
+      
+      <div class="tab-content" id="tab-skins">
+        <div class="skins-grid" id="skinsGrid"></div>
+      </div>
+      
+      <div class="tab-content" id="tab-power">
+        <div class="upgrade-list" id="powerUpgrades"></div>
+      </div>
+    </div>
+
+    <!-- CENTER: Clicker -->
+    <div class="panel clicker-panel">
+      <div class="boss-container" id="bossContainer">
+        <div class="boss-avatar" id="bossAvatar">👾</div>
+        <div class="boss-name" id="bossName">БОСС</div>
+        <div class="boss-hp-bar"><div class="boss-hp-fill" id="bossHpFill" style="width: 100%"></div></div>
+        <div class="boss-reward" id="bossReward">Награда: 💎 0</div>
+      </div>
+      
+      <div class="combo-display" id="comboDisplay">
+        <div class="combo-count" id="comboCount">0</div>
+        <div class="combo-label">COMBO</div>
+        <div class="combo-mult" id="comboMult">x1.0</div>
+      </div>
+      
+      <div class="coin-display" id="coinDisplayBig">0</div>
+      <div class="coin-label">💎 Кристаллов</div>
+      
+      <div class="click-area">
+        <canvas class="click-canvas" id="clickCanvas"></canvas>
+        <button class="click-btn" id="clickBtn">
+          <div class="btn-inner" id="btnInner">💎</div>
+        </button>
+      </div>
+      
+      <div class="per-click-info">
+        За клик: <strong id="perClickInfo">1</strong> 💎
+      </div>
+      
+      <div class="fever-bar-wrap">
+        <div class="fever-label">
+          <span>🔥 FEVER</span>
+          <strong id="feverText">0 / 50</strong>
+        </div>
+        <div class="fever-bar"><div class="fever-fill" id="feverFill" style="width: 0%"></div></div>
+      </div>
+      
+      <div class="bottom-buttons">
+        <button class="action-btn" id="statsBtn">📊 Статистика</button>
+        <button class="action-btn danger" id="resetBtn">🔄 Сброс</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Generators + Prestige + Achievements -->
+    <div class="panel">
+      <div class="tabs">
+        <div class="tab active" data-tab="gen">🏭 Генераторы</div>
+        <div class="tab" data-tab="prestige">⭐ Престиж</div>
+        <div class="tab" data-tab="achieve">🏆 Награды</div>
+      </div>
+      
+      <div class="tab-content active" id="tab-gen">
+        <div class="upgrade-list" id="autoUpgrades"></div>
+      </div>
+      
+      <div class="tab-content" id="tab-prestige">
+        <div class="prestige-box">
+          <h3>⭐ ПРЕСТИЖ</h3>
+          <div class="prestige-info">
+            Сбросьте прогресс, чтобы получить <strong>Звёздные Осколки</strong>.<br>
+            Каждый осколок даёт <strong>+10% ко всему доходу</strong>.<br>
+            Текущий бонус: <strong id="prestigeBonus">+0%</strong>
+          </div>
+          <div class="prestige-info">
+            При престиже вы получите: <strong id="prestigeGain">0 ⭐</strong>
+          </div>
+          <button class="prestige-btn" id="prestigeBtn" disabled>ПРЕСТИЖ</button>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab-achieve">
+        <div class="achievements-grid" id="achievements"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS MODAL -->
+<div class="modal-overlay" id="statsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('statsModal').classList.remove('active')">✕</button>
+    <h2>📊 СТАТИСТИКА</h2>
+    <div id="statsContent"></div>
+  </div>
+</div>
+
+<script>
+  // ============ STATE ============
+  const state = {
+    coins: 0,
+    totalCoins: 0,
+    totalClicks: 0,
+    coinsPerClick: 1,
+    coinsPerSecond: 0,
+    critChance: 0,
+    critMultiplier: 2,
+    clickUpgrades: {},
+    autoUpgrades: {},
+    powerUpgrades: {},
+    achievements: {},
+    prestige: 0,
+    prestigePoints: 0,
+    level: 1,
+    xp: 0,
+    combo: 0,
+    comboTimer: null,
+    fever: 0,
+    feverActive: false,
+    feverTimer: null,
+    activeSkin: 'default',
+    unlockedSkins: ['default'],
+    boss: null,
+    bossDamage: 0,
+    event: null,
+    eventTimer: null,
+    startTime: Date.now(),
+    gotCrit: false,
+    maxCombo: 0,
+    bossesKilled: 0,
+    goldenClicked: 0
+  };
+
+  // ============ DATA ============
+  const clickUpgradeData = [
+    { id: 'c1', name: 'Острый палец', icon: '👆', desc: '+1 к клику', baseCost: 15, power: 1, growth: 1.5 },
+    { id: 'c2', name: 'Двойной удар', icon: '✌️', desc: '+5 к клику', baseCost: 200, power: 5, growth: 1.6 },
+    { id: 'c3', name: 'Мощный щелчок', icon: '💥', desc: '+25 к клику', baseCost: 5000, power: 25, growth: 1.7 },
+    { id: 'c4', name: 'Космический удар', icon: '🚀', desc: '+150 к клику', baseCost: 100000, power: 150, growth: 1.8 },
+    { id: 'c5', name: 'Галактический', icon: '🌌', desc: '+1000 к клику', baseCost: 2000000, power: 1000, growth: 1.9 }
+  ];
+
+  const powerUpgradeData = [
+    { id: 'p1', name: 'Крит. мастерство', icon: '🎯', desc: '+5% крит', baseCost: 1000, growth: 2, max: 20, effect: 'crit' },
+    { id: 'p2', name: 'Крит. урон', icon: '⚔️', desc: '+0.5x крит', baseCost: 5000, growth: 2.5, max: 10, effect: 'critMult' },
+    { id: 'p3', name: 'Множитель CPS', icon: '⚡', desc: '+25% к авто', baseCost: 10000, growth: 3, max: 20, effect: 'cpsMult' },
+    { id: 'p4', name: 'Множитель клика', icon: '💫', desc: '+25% к клику', baseCost: 25000, growth: 3, max: 20, effect: 'clickMult' },
+    { id: 'p5', name: 'Золотая удача', icon: '🍀', desc: '+10% шанс золотой', baseCost: 50000, growth: 4, max: 10, effect: 'goldenChance' }
+  ];
+
+  const autoUpgradeData = [
+    { id: 'a1', name: 'Курсор', icon: '🖱️', desc: '+0.5/сек', baseCost: 50, cps: 0.5, growth: 1.15 },
+    { id: 'a2', name: 'Робот', icon: '🤖', desc: '+3/сек', baseCost: 500, cps: 3, growth: 1.15 },
+    { id: 'a3', name: 'Ферма', icon: '🌾', desc: '+15/сек', baseCost: 5000, cps: 15, growth: 1.15 },
+    { id: 'a4', name: 'Фабрика', icon: '🏭', desc: '+80/сек', baseCost: 50000, cps: 80, growth: 1.15 },
+    { id: 'a5', name: 'Банк', icon: '🏦', desc: '+400/сек', baseCost: 500000, cps: 400, growth: 1.15 },
+    { id: 'a6', name: 'Храм', icon: '🛕', desc: '+2000/сек', baseCost: 5000000, cps: 2000, growth: 1.15 },
+    { id: 'a7', name: 'Портал', icon: '🌀', desc: '+10000/сек', baseCost: 50000000, cps: 10000, growth: 1.15 },
+    { id: 'a8', name: 'Чёрная дыра', icon: '🕳️', desc: '+50000/сек', baseCost: 500000000, cps: 50000, growth: 1.15 },
+    { id: 'a9', name: 'Мультивселенная', icon: '🌠', desc: '+250000/сек', baseCost: 5000000000, cps: 250000, growth: 1.15 }
+  ];
+
+  const skinsData = [
+    { id: 'default', icon: '💎', name: 'Кристалл', req: 0, colors: ['#ff6ec7', '#c724b1', '#7a1a6e'], glow: 'rgba(255, 0, 255, 0.5)' },
+    { id: 'fire', icon: '🔥', name: 'Пламя', req: 100, colors: ['#ff4500', '#ff8c00', '#8b0000'], glow: 'rgba(255, 69, 0, 0.6)' },
+    { id: 'ice', icon: '❄️', name: 'Лёд', req: 500, colors: ['#00ffff', '#4169e1', '#000080'], glow: 'rgba(0, 255, 255, 0.6)' },
+    { id: 'gold', icon: '👑', name: 'Золото', req: 1000, colors: ['#ffd700', '#ffaa00', '#b8860b'], glow: 'rgba(255, 215, 0, 0.6)' },
+    { id: 'emerald', icon: '🟢', name: 'Изумруд', req: 2500, colors: ['#00ff7f', '#228b22', '#006400'], glow: 'rgba(0, 255, 127, 0.6)' },
+    { id: 'void', icon: '🌑', name: 'Пустота', req: 5000, colors: ['#4b0082', '#191970', '#000000'], glow: 'rgba(75, 0, 130, 0.8)' },
+    { id: 'rainbow', icon: '🌈', name: 'Радуга', req: 10000, colors: ['#ff0080', '#ffff00', '#00ff80'], glow: 'rgba(255, 0, 128, 0.6)' },
+    { id: 'galaxy', icon: '🌌', name: 'Галактика', req: 25000, colors: ['#8a2be2', '#ff1493', '#000033'], glow: 'rgba(138, 43, 226, 0.7)' }
+  ];
+
+  const achievementsData = [
+    { id: 'a1', icon: '👶', name: 'Первый клик', desc: '1 клик', check: () => state.totalClicks >= 1 },
+    { id: 'a2', icon: '💯', name: 'Сотня', desc: '100 кликов', check: () => state.totalClicks >= 100 },
+    { id: 'a3', icon: '🔥', name: 'Тысячник', desc: '1000 кликов', check: () => state.totalClicks >= 1000 },
+    { id: 'a4', icon: '💪', name: 'Мастер', desc: '10,000 кликов', check: () => state.totalClicks >= 10000 },
+    { id: 'a5', icon: '💰', name: 'Богач', desc: '10,000 💎 всего', check: () => state.totalCoins >= 10000 },
+    { id: 'a6', icon: '💎', name: 'Миллионер', desc: '1M 💎 всего', check: () => state.totalCoins >= 1000000 },
+    { id: 'a7', icon: '🌟', name: 'Миллиардер', desc: '1B 💎 всего', check: () => state.totalCoins >= 1000000000 },
+    { id: 'a8', icon: '🎯', name: 'Критик', desc: 'Получить крит', check: () => state.gotCrit },
+    { id: 'a9', icon: '🏭', name: 'Промышленник', desc: '100/сек', check: () => state.coinsPerSecond >= 100 },
+    { id: 'a10', icon: '🚀', name: 'Космонавт', desc: '10,000/сек', check: () => state.coinsPerSecond >= 10000 },
+    { id: 'a11', icon: '👑', name: 'Император', desc: '1M/сек', check: () => state.coinsPerSecond >= 1000000 },
+    { id: 'a12', icon: '⭐', name: 'Перерождение', desc: 'Первый престиж', check: () => state.prestige >= 1 },
+    { id: 'a13', icon: '🌠', name: 'Легенда', desc: '10 престижей', check: () => state.prestige >= 10 },
+    { id: 'a14', icon: '🔥', name: 'Комбо мастер', desc: '50 комбо', check: () => state.maxCombo >= 50 },
+    { id: 'a15', icon: '💥', name: 'Безумие', desc: '100 комбо', check: () => state.maxCombo >= 100 },
+    { id: 'a16', icon: '👾', name: 'Охотник', desc: 'Убить 10 боссов', check: () => state.bossesKilled >= 10 },
+    { id: 'a17', icon: '🍀', name: 'Везунчик', desc: '10 золотых монет', check: () => state.goldenClicked >= 10 },
+    { id: 'a18', icon: '🎨', name: 'Коллекционер', desc: '5 скинов', check: () => state.unlockedSkins.length >= 5 },
+    { id: 'a19', icon: '📈', name: 'Уровень 10', desc: 'Достичь 10 уровня', check: () => state.level >= 10 },
+    { id: 'a20', icon: '🌌', name: 'Властелин', desc: 'Уровень 50', check: () => state.level >= 50 }
+  ];
+
+  const eventsData = [
+    { id: 'e1', name: '🔥 ДВОЙНОЙ ДОХОД!', duration: 30, effect: 'doubleCoins' },
+    { id: 'e2', name: '⚡ БУРЯ КЛИКОВ!', duration: 20, effect: 'doubleClick' },
+    { id: 'e3', name: '🎯 КРИТ. ШТОРМ!', duration: 25, effect: 'critStorm' },
+    { id: 'e4', name: '💰 ЗОЛОТОЙ ДОЖДЬ!', duration: 15, effect: 'goldenRain' }
+  ];
+
+  const bossesData = [
+    { name: 'Слайм', icon: '🟢', hp: 100, reward: 500 },
+    { name: 'Гоблин', icon: '👺', hp: 500, reward: 2500 },
+    { name: 'Дракон', icon: '🐉', hp: 2500, reward: 15000 },
+    { name: 'Демон', icon: '😈', hp: 15000, reward: 100000 },
+    { name: 'Титан', icon: '🗿', hp: 100000, reward: 750000 },
+    { name: 'Бог Хаоса', icon: '👹', hp: 1000000, reward: 10000000 }
+  ];
+
+  // ============ AUDIO ============
+  let audioCtx;
+  function initAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+    }
+  }
+  
+  function playSound(freq, duration, type = 'sine', vol = 0.1) {
+    if (!audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch(e) {}
+  }
+  
+  function clickSound() { playSound(600 + Math.random() * 200, 0.08, 'square', 0.05); }
+  function critSound() { playSound(1200, 0.15, 'sawtooth', 0.1); setTimeout(() => playSound(1500, 0.1, 'sawtooth', 0.08), 50); }
+  function buySound() { playSound(800, 0.1, 'triangle', 0.08); setTimeout(() => playSound(1000, 0.1, 'triangle', 0.08), 60); }
+  function achieveSound() { playSound(523, 0.1, 'sine', 0.1); setTimeout(() => playSound(659, 0.1, 'sine', 0.1), 100); setTimeout(() => playSound(784, 0.2, 'sine', 0.1), 200); }
+  function levelUpSound() { playSound(440, 0.1, 'square', 0.1); setTimeout(() => playSound(660, 0.1, 'square', 0.1), 100); setTimeout(() => playSound(880, 0.2, 'square', 0.1), 200); }
+  function bossSound() { playSound(150, 0.3, 'sawtooth', 0.15); }
+  function feverSound() { playSound(1000, 0.1, 'sawtooth', 0.1); playSound(1500, 0.1, 'sawtooth', 0.1); }
+
+  // ============ PARTICLES ============
+  const canvas = document.getElementById('clickCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width + 100;
+    canvas.height = rect.height + 100;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  
+  function spawnParticles(x, y, count, color, isCrit) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random() * (isCrit ? 8 : 5);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.02 + Math.random() * 0.02,
+        size: isCrit ? 3 + Math.random() * 4 : 2 + Math.random() * 3,
+        color
+      });
+    }
+  }
+  
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.15;
+      p.vx *= 0.98;
+      p.life -= p.decay;
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ============ UTILS ============
+  function formatNumber(n) {
+    if (n < 1000) return Math.floor(n).toString();
+    const units = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+    const i = Math.min(Math.floor(Math.log10(n) / 3), units.length - 1);
+    return (n / Math.pow(1000, i)).toFixed(2) + units[i];
+  }
+  
+  function getCost(data, level) {
+    return Math.floor(data.baseCost * Math.pow(data.growth, level));
+  }
+  
+  function getPrestigeMultiplier() {
+    return 1 + state.prestigePoints * 0.1;
+  }
+  
+  function getEventMultiplier(type) {
+    if (!state.event) return 1;
+    if (state.event.effect === 'doubleCoins' && (type === 'coins' || type === 'cps')) return 2;
+    if (state.event.effect === 'doubleClick' && type === 'click') return 2;
+    return 1;
+  }
+  
+  function getComboMultiplier() {
+    if (state.combo < 5) return 1;
+    return 1 + Math.min(state.combo, 200) * 0.02;
+  }
+
+  // ============ RECALCULATE ============
+  function recalculate() {
+    let cpc = 1;
+    let crit = 0;
+    let critMult = 2;
+    let clickMult = 1;
+    let cpsMult = 1;
+    
+    clickUpgradeData.forEach(data => {
+      const level = state.clickUpgrades[data.id] || 0;
+      if (data.power) cpc += data.power * level;
+    });
+    
+    powerUpgradeData.forEach(data => {
+      const level = state.powerUpgrades[data.id] || 0;
+      if (data.effect === 'crit') crit += 5 * level;
+      if (data.effect === 'critMult') critMult += 0.5 * level;
+      if (data.effect === 'cpsMult') cpsMult += 0.25 * level;
+      if (data.effect === 'clickMult') clickMult += 0.25 * level;
+    });
+    
+    let cps = 0;
+    autoUpgradeData.forEach(data => {
+      const level = state.autoUpgrades[data.id] || 0;
+      cps += data.cps * level;
+    });
+    
+    cps *= cpsMult;
+    cps *= getPrestigeMultiplier();
+    cps *= getEventMultiplier('cps');
+    
+    cpc *= clickMult;
+    cpc *= getPrestigeMultiplier();
+    cpc *= getEventMultiplier('click');
+    
+    state.coinsPerClick = cpc;
+    state.coinsPerSecond = cps;
+    state.critChance = Math.min(crit, 100);
+    state.critMultiplier = critMult;
+  }
+
+  // ============ CLICK ============
+  function handleClick(e) {
+    initAudio();
+    
+    let amount = state.coinsPerClick;
+    let isCrit = false;
+    
+    const critChance = state.event && state.event.effect === 'critStorm' ? 100 : state.critChance;
+    
+    if (Math.random() * 100 < critChance) {
+      amount *= state.critMultiplier;
+      isCrit = true;
+      state.gotCrit = true;
+      critSound();
+      document.querySelector('.container').classList.add('shake');
+      setTimeout(() => document.querySelector('.container').classList.remove('shake'), 300);
+    } else {
+      clickSound();
+    }
+    
+    if (state.feverActive) {
+      amount *= 5;
+    }
+    
+    amount *= getComboMultiplier();
+    amount = Math.floor(amount);
+    
+    state.coins += amount;
+    state.totalCoins += amount;
+    state.totalClicks++;
+    
+    // XP
+    addXP(1 + Math.floor(amount / 100));
+    
+    // Combo
+    state.combo++;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    clearTimeout(state.comboTimer);
+    state.comboTimer = setTimeout(() => { state.combo = 0; updateComboDisplay(); }, 1500);
+    updateComboDisplay();
+    
+    // Fever
+    state.fever = Math.min(50, state.fever + 1);
+    if (state.fever >= 50 && !state.feverActive) {
+      activateFever();
+    }
+    updateFeverDisplay();
+    
+    // Boss
+    if (state.boss) {
+      state.boss.hp -= amount;
+      if (state.boss.hp <= 0) killBoss();
+      updateBossDisplay();
+    }
+    
+    // Particles
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.clientX || (rect.left + rect.width / 2)) - rect.left + 50;
+    const cy = (e.clientY || (rect.top + rect.height / 2)) - rect.top + 50;
+    const skin = skinsData.find(s => s.id === state.activeSkin);
+    const pColor = isCrit ? '#ff00ff' : (skin ? skin.colors[0] : '#ffd700');
+    spawnParticles(cx, cy, isCrit ? 30 : 15, pColor, isCrit);
+    
+    // Floating number
+    const x = e.clientX || (rect.left + rect.width / 2);
+    const y = e.clientY || (rect.top + rect.height / 2);
+    showFloatingNumber(x, y, amount, isCrit ? 'crit' : (state.feverActive ? 'fever' : ''));
+    
+    updateDisplay();
+  }
+
+  function showFloatingNumber(x, y, amount, type) {
+    const el = document.createElement('div');
+    el.className = 'float-number' + (type ? ' ' + type : '');
+    el.textContent = (type === 'crit' ? '💥 ' : '+') + formatNumber(amount);
+    el.style.left = (x + (Math.random() * 40 - 20)) + 'px';
+    el.style.top = y + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+
+  // ============ COMBO ============
+  function updateComboDisplay() {
+    const el = document.getElementById('comboDisplay');
+    const countEl = document.getElementById('comboCount');
+    const multEl = document.getElementById('comboMult');
+    
+    if (state.combo >= 5) {
+      el.classList.add('active');
+      countEl.textContent = state.combo;
+      multEl.textContent = 'x' + getComboMultiplier().toFixed(2);
+    } else {
+      el.classList.remove('active');
+    }
+  }
+
+  // ============ FEVER ============
+  function activateFever() {
+    state.feverActive = true;
+    state.fever = 0;
+    feverSound();
+    document.getElementById('clickBtn').classList.add('fever');
+    showNotification('🔥 FEVER MODE! x5 урон на 10 сек!');
+    
+    clearTimeout(state.feverTimer);
+    state.feverTimer = setTimeout(() => {
+      state.feverActive = false;
+      document.getElementById('clickBtn').classList.remove('fever');
+    }, 10000);
+    
+    updateFeverDisplay();
+    recalculate();
+  }
+  
+  function updateFeverDisplay() {
+    document.getElementById('feverFill').style.width = (state.fever / 50 * 100) + '%';
+    document.getElementById('feverText').textContent = state.feverActive ? 'АКТИВНО!' : state.fever + ' / 50';
+  }
+
+  // ============ XP / LEVEL ============
+  function xpToNext(level) {
+    return Math.floor(100 * Math.pow(1.5, level - 1));
+  }
+  
+  function addXP(amount) {
+    state.xp += amount;
+    let needed = xpToNext(state.level);
+    while (state.xp >= needed) {
+      state.xp -= needed;
+      state.level++;
+      needed = xpToNext(state.level);
+      levelUp();
+    }
+    updateLevelDisplay();
+  }
+  
+  function levelUp() {
+    levelUpSound();
+    showNotification(`⬆️ Уровень ${state.level}!`);
+    const flash = document.createElement('div');
+    flash.className = 'level-up-flash';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 1000);
+    
+    // Unlock skins
+    skinsData.forEach(s => {
+      if (state.level >= s.req && !state.unlockedSkins.includes(s.id)) {
+        state.unlockedSkins.push(s.id);
+        showNotification(`🎨 Новый скин: ${s.name}!`);
+        renderSkins();
+      }
+    });
+  }
+  
+  function updateLevelDisplay() {
+    const needed = xpToNext(state.level);
+    document.getElementById('levelDisplay').textContent = state.level;
+    document.getElementById('xpDisplay').textContent = `${Math.floor(state.xp)} / ${needed} XP`;
+    document.getElementById('levelFill').style.width = (state.xp / needed * 100) + '%';
+  }
+
+  // ============ UPGRADES ============
+  function renderClickUpgrades() {
+    const container = document.getElementById('clickUpgrades');
+    container.innerHTML = '';
+    clickUpgradeData.forEach(data => {
+      const level = state.clickUpgrades[data.id] || 0;
+      const cost = getCost(data, level);
+      const el = document.createElement('div');
+      el.className = 'upgrade' + (state.coins < cost ? ' disabled' : '');
+      el.innerHTML = `
+        <div class="upgrade-icon">${data.icon}</div>
+        <div class="upgrade-info">
+          <h3>${data.name}</h3>
+          <p>${data.desc}</p>
+          <div class="upgrade-level">Ур. ${level}</div>
+        </div>
+        <div class="upgrade-cost">💎 ${formatNumber(cost)}</div>
+      `;
+      el.addEventListener('click', () => buyUpgrade('click', data.id));
+      container.appendChild(el);
+    });
+  }
+  
+  function renderPowerUpgrades() {
+    const container = document.getElementById('powerUpgrades');
+    container.innerHTML = '';
+    powerUpgradeData.forEach(data => {
+      const level = state.powerUpgrades[data.id] || 0;
+      const maxed = data.max && level >= data.max;
+      const cost = getCost(data, level);
+      const el = document.createElement('div');
+      el.className = 'upgrade' + (maxed ? ' maxed' : (state.coins < cost ? ' disabled' : ''));
+      el.innerHTML = `
+        <div class="upgrade-icon">${data.icon}</div>
+        <div class="upgrade-info">
+          <h3>${data.name}</h3>
+          <p>${data.desc}</p>
+          <div class="upgrade-level">Ур. ${level}${data.max ? '/' + data.max : ''}</div>
+        </div>
+        <div class="upgrade-cost">${maxed ? 'MAX' : '💎 ' + formatNumber(cost)}</div>
+      `;
+      if (!maxed) el.addEventListener('click', () => buyUpgrade('power', data.id));
+      container.appendChild(el);
+    });
+  }
+  
+  function renderAutoUpgrades() {
+    const container = document.getElementById('autoUpgrades');
+    container.innerHTML = '';
+    autoUpgradeData.forEach(data => {
+      const level = state.autoUpgrades[data.id] || 0;
+      const cost = getCost(data, level);
+      const el = document.createElement('div');
+      el.className = 'upgrade' + (state.coins < cost ? ' disabled' : '');
+      el.innerHTML = `
+        <div class="upgrade-icon">${data.icon}</div>
+        <div class="upgrade-info">
+          <h3>${data.name}</h3>
+          <p>${data.desc}</p>
+          <div class="upgrade-level">Ур. ${level}</div>
+        </div>
+        <div class="upgrade-cost">💎 ${formatNumber(cost)}</div>
+      `;
+      el.addEventListener('click', () => buyUpgrade('auto', data.id));
+      container.appendChild(el);
+    });
+  }
+  
+  function buyUpgrade(type, id) {
+    initAudio();
+    let data, stateObj;
+    if (type === 'click') { data = clickUpgradeData.find(u => u.id === id); stateObj = state.clickUpgrades; }
+    else if (type === 'power') { data = powerUpgradeData.find(u => u.id === id); stateObj = state.powerUpgrades; if (data.max && (stateObj[id] || 0) >= data.max) return; }
+    else { data = autoUpgradeData.find(u => u.id === id); stateObj = state.autoUpgrades; }
+    
+    const level = stateObj[id] || 0;
+    const cost = getCost(data, level);
+    if (state.coins < cost) return;
+    
+    state.coins -= cost;
+    stateObj[id] = level + 1;
+    
+    buySound();
+    recalculate();
+    renderClickUpgrades();
+    renderPowerUpgrades();
+    renderAutoUpgrades();
+    updateDisplay();
+  }
+
+  // ============ SKINS ============
+  function renderSkins() {
+    const container = document.getElementById('skinsGrid');
+    container.innerHTML = '';
+    skinsData.forEach(skin => {
+      const unlocked = state.unlockedSkins.includes(skin.id);
+      const active = state.activeSkin === skin.id;
+      const el = document.createElement('div');
+      el.className = 'skin' + (active ? ' active' : '') + (!unlocked ? ' locked' : '');
+      el.innerHTML = skin.icon;
+      el.title = unlocked ? skin.name : `${skin.name} (Ур. ${skin.req})`;
+      if (unlocked) {
+        el.addEventListener('click', () => {
+          state.activeSkin = skin.id;
+          applySkin();
+          renderSkins();
+          buySound();
+        });
+      }
+      container.appendChild(el);
+    });
+  }
+  
+  function applySkin() {
+    const skin = skinsData.find(s => s.id === state.activeSkin);
+    if (!skin) return;
+    const btn = document.getElementById('clickBtn');
+    btn.style.setProperty('--btn-color1', skin.colors[0]);
+    btn.style.setProperty('--btn-color2', skin.colors[1]);
+    btn.style.setProperty('--btn-color3', skin.colors[2]);
+    btn.style.setProperty('--btn-glow', skin.glow);
+    document.getElementById('btnInner').textContent = skin.icon;
+  }
+
+  // ============ BOSS ============
+  function trySpawnBoss() {
+    if (state.boss) return;
+    if (Math.random() > 0.005) return; // 0.5% шанс за тик
+    
+    // Выбор босса по силе
+    const maxTier = Math.min(bossesData.length - 1, Math.floor(state.level / 10));
+    const boss = bossesData[Math.floor(Math.random() * (maxTier + 1))];
+    const hpMult = 1 + state.prestige * 0.5;
+    
+    state.boss = {
+      ...boss,
+      maxHp: Math.floor(boss.hp * hpMult),
+      hp: Math.floor(boss.hp * hpMult),
+      reward: Math.floor(boss.reward * hpMult)
+    };
+    
+    bossSound();
+    updateBossDisplay();
+    document.getElementById('bossContainer').classList.add('active');
+  }
+  
+  function killBoss() {
+    state.coins += state.boss.reward;
+    state.totalCoins += state.boss.reward;
+    state.bossesKilled++;
+    showNotification(`💀 Босс побеждён! +${formatNumber(state.boss.reward)} 💎`);
+    achieveSound();
+    state.boss = null;
+    document.getElementById('bossContainer').classList.remove('active');
+    addXP(50);
+    updateDisplay();
+  }
+  
+  function updateBossDisplay() {
+    if (!state.boss) return;
+    document.getElementById('bossAvatar').textContent = state.boss.icon;
+    document.getElementById('bossName').textContent = state.boss.name;
+    document.getElementById('bossHpFill').style.width = Math.max(0, state.boss.hp / state.boss.maxHp * 100) + '%';
+    document.getElementById('bossReward').textContent = `Награда: 💎 ${formatNumber(state.boss.reward)}`;
+  }
+
+  // ============ GOLDEN COIN ============
+  function spawnGoldenCoin() {
+    const goldenChance = 1 + (state.powerUpgrades.p5 || 0) * 0.1;
+    if (Math.random() > 0.1 * goldenChance) return;
+    
+    const coin = document.createElement('div');
+    coin.className = 'golden-coin';
+    coin.textContent = '💰';
+    coin.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    coin.style.top = (100 + Math.random() * (window.innerHeight - 200)) + 'px';
+    
+    coin.addEventListener('click', () => {
+      initAudio();
+      const bonus = Math.max(state.coinsPerSecond * 60, state.coinsPerClick * 200, 500);
+      state.coins += bonus;
+      state.totalCoins += bonus;
+      state.goldenClicked++;
+      showNotification(`💰 Золотая монета! +${formatNumber(bonus)} 💎`);
+      achieveSound();
+      const rect = coin.getBoundingClientRect();
+      showFloatingNumber(rect.left + 35, rect.top, bonus, 'crit');
+      coin.remove();
+      addXP(20);
+      updateDisplay();
+    });
+    
+    document.body.appendChild(coin);
+    setTimeout(() => coin.remove(), 8000);
+  }
+
+  // ============ EVENTS ============
+  function trySpawnEvent() {
+    if (state.event) return;
+    if (Math.random() > 0.01) return;
+    
+    const event = eventsData[Math.floor(Math.random() * eventsData.length)];
+    state.event = { ...event };
+    
+    const banner = document.getElementById('eventBanner');
+    banner.textContent = event.name;
+    banner.classList.add('active');
+    showNotification(`✨ Событие: ${event.name}`);
+    
+    recalculate();
+    
+    clearTimeout(state.eventTimer);
+    state.eventTimer = setTimeout(() => {
+      state.event = null;
+      banner.classList.remove('active');
+      recalculate();
+      updateDisplay();
+    }, event.duration * 1000);
+  }
+
+  // ============ PRESTIGE ============
+  function getPrestigeGain() {
+    return Math.floor(Math.sqrt(state.totalCoins / 1000000));
+  }
+  
+  function updatePrestigeDisplay() {
+    const gain = getPrestigeGain();
+    document.getElementById('prestigeGain').textContent = gain + ' ⭐';
+    document.getElementById('prestigeDisplay').textContent = state.prestigePoints;
+    document.getElementById('prestigeBonus').textContent = '+' + (state.prestigePoints * 10) + '%';
+    document.getElementById('prestigeBtn').disabled = gain < 1;
+  }
+  
+  function doPrestige() {
+    const gain = getPrestigeGain();
+    if (gain < 1) return;
+    if (!confirm(`Вы получите ${gain} ⭐ Осколков. Весь прогресс (кроме престижа и скинов) будет сброшен. Продолжить?`)) return;
+    
+    state.prestige++;
+    state.prestigePoints += gain;
+    state.coins = 0;
+    state.totalCoins = 0;
+    state.totalClicks = 0;
+    state.clickUpgrades = {};
+    state.autoUpgrades = {};
+    state.powerUpgrades = {};
+    state.level = 1;
+    state.xp = 0;
+    state.combo = 0;
+    state.fever = 0;
+    state.feverActive = false;
+    state.boss = null;
+    document.getElementById('bossContainer').classList.remove('active');
+    
+    recalculate();
+    renderAll();
+    updateDisplay();
+    updateLevelDisplay();
+    updatePrestigeDisplay();
+    updateFeverDisplay();
+    updateComboDisplay();
+    
+    showNotification(`⭐ Престиж! +${gain} Осколков`);
+    achieveSound();
+  }
+
+  // ============ ACHIEVEMENTS ============
+  function renderAchievements() {
+    const container = document.getElementById('achievements');
+    container.innerHTML = '';
+    achievementsData.forEach(a => {
+      const el = document.createElement('div');
+      el.className = 'achievement' + (state.achievements[a.id] ? ' unlocked' : '');
+      el.innerHTML = `${a.icon}<div class="tooltip"><strong>${a.name}</strong><br>${a.desc}</div>`;
+      container.appendChild(el);
+    });
+  }
+  
+  function checkAchievements() {
+    let newOne = false;
+    achievementsData.forEach(a => {
+      if (!state.achievements[a.id] && a.check()) {
+        state.achievements[a.id] = true;
+        newOne = true;
+        showNotification(`🏆 ${a.name}!`);
+        achieveSound();
+        addXP(50);
+      }
+    });
+    if (newOne) renderAchievements();
+  }
+
+  // ============ DISPLAY ============
+  function updateDisplay() {
+    document.getElementById('coinDisplay').textContent = formatNumber(state.coins);
+    document.getElementById('coinDisplayBig').textContent = formatNumber(state.coins);
+    document.getElementById('perClickDisplay').textContent = formatNumber(state.coinsPerClick);
+    document.getElementById('perClickInfo').textContent = formatNumber(state.coinsPerClick);
+    document.getElementById('perSecond').textContent = formatNumber(state.coinsPerSecond);
+    document.getElementById('critChance').textContent = state.critChance + '%';
+    
+    // Update upgrade availability
+    document.querySelectorAll('#clickUpgrades .upgrade').forEach((el, i) => {
+      const data = clickUpgradeData[i];
+      const level = state.clickUpgrades[data.id] || 0;
+      const cost = getCost(data, level);
+      el.classList.toggle('disabled', state.coins < cost);
+    });
+    document.querySelectorAll('#powerUpgrades .upgrade').forEach((el, i) => {
+      const data = powerUpgradeData[i];
+      const level = state.powerUpgrades[data.id] || 0;
+      const maxed = data.max && level >= data.max;
+      const cost = getCost(data, level);
+      el.classList.toggle('disabled', !maxed && state.coins < cost);
+    });
+    document.querySelectorAll('#autoUpgrades .upgrade').forEach((el, i) => {
+      const data = autoUpgradeData[i];
+      const level = state.autoUpgrades[data.id] || 0;
+      const cost = getCost(data, level);
+      el.classList.toggle('disabled', state.coins < cost);
+    });
+    
+    updatePrestigeDisplay();
+  }
+
+  // ============ STATS MODAL ============
+  function showStats() {
+    const playTime = Math.floor((Date.now() - state.startTime) / 1000);
+    const h = Math.floor(playTime / 3600);
+    const m = Math.floor((playTime % 3600) / 60);
+    const s = playTime % 60;
+    
+    const content = document.getElementById('statsContent');
+    content.innerHTML = `
+      <div class="stat-row"><span>💎 Всего заработано</span><span>${formatNumber(state.totalCoins)}</span></div>
+      <div class="stat-row"><span>💰 Текущий баланс</span><span>${formatNumber(state.coins)}</span></div>
+      <div class="stat-row"><span>👆 Всего кликов</span><span>${formatNumber(state.totalClicks)}</span></div>
+      <div class="stat-row"><span>⚡ За клик</span><span>${formatNumber(state.coinsPerClick)}</span></div>
+      <div class="stat-row"><span>🏭 В секунду</span><span>${formatNumber(state.coinsPerSecond)}</span></div>
+      <div class="stat-row"><span>🎯 Крит. шанс</span><span>${state.critChance}%</span></div>
+      <div class="stat-row"><span>⚔️ Крит. множитель</span><span>x${state.critMultiplier.toFixed(1)}</span></div>
+      <div class="stat-row"><span>⭐ Престижей</span><span>${state.prestige}</span></div>
+      <div class="stat-row"><span>🌟 Осколков</span><span>${state.prestigePoints}</span></div>
+      <div class="stat-row"><span>📈 Уровень</span><span>${state.level}</span></div>
+      <div class="stat-row"><span>🔥 Макс. комбо</span><span>${state.maxCombo}</span></div>
+      <div class="stat-row"><span>💀 Боссов убито</span><span>${state.bossesKilled}</span></div>
+      <div class="stat-row"><span>💰 Золотых монет</span><span>${state.goldenClicked}</span></div>
+      <div class="stat-row"><span>🏆 Достижений</span><span>${Object.keys(state.achievements).length}/${achievementsData.length}</span></div>
+      <div class="stat-row"><span>🎨 Скинов</span><span>${state.unlockedSkins.length}/${skinsData.length}</span></div>
+      <div class="stat-row"><span>⏱️ Время игры</span><span>${h}ч ${m}м ${s}с</span></div>
+    `;
+    document.getElementById('statsModal').classList.add('active');
+  }
+
+  // ============ NOTIFICATIONS ============
+  function showNotification(text) {
+    const el = document.createElement('div');
+    el.className = 'notification';
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  // ============ TABS ============
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabName = tab.dataset.tab;
+      const parent = tab.parentElement;
+      const panel = parent.parentElement;
+      parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      panel.querySelector('#tab-' + tabName).classList.add('active');
+    });
+  });
+
+  // ============ SAVE/LOAD ============
+  function saveGame() {
+    const saveData = { ...state };
+    delete saveData.comboTimer;
+    delete saveData.feverTimer;
+    delete saveData.eventTimer;
+    delete saveData.boss;
+    delete saveData.event;
+    localStorage.setItem('cosmicClickerInfinity', JSON.stringify(saveData));
+  }
+  
+  function loadGame() {
+    const saved = localStorage.getItem('cosmicClickerInfinity');
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        Object.assign(state, data);
+        recalculate();
+      } catch(e) {}
+    }
+  }
+
+  // ============ RENDER ALL ============
+  function renderAll() {
+    renderClickUpgrades();
+    renderPowerUpgrades();
+    renderAutoUpgrades();
+    renderSkins();
+    renderAchievements();
+    applySkin();
+  }
+
+  // ============ INIT ============
+  function init() {
+    loadGame();
+    renderAll();
+    updateDisplay();
+    updateLevelDisplay();
+    updateFeverDisplay();
+    updateComboDisplay();
+    updatePrestigeDisplay();
+    
+    document.getElementById('clickBtn').addEventListener('click', handleClick);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Сбросить ВЕСЬ прогресс, включая престиж?')) {
+        localStorage.removeItem('cosmicClickerInfinity');
+        location.reload();
+      }
+    });
+    document.getElementById('statsBtn').addEventListener('click', showStats);
+    document.getElementById('prestigeBtn').addEventListener('click', doPrestige);
+    document.getElementById('statsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'statsModal') e.target.classList.remove('active');
+    });
+    
+    // CPS income
+    setInterval(() => {
+      if (state.coinsPerSecond > 0) {
+        const income = state.coinsPerSecond / 10;
+        state.coins += income;
+        state.totalCoins += income;
+        addXP(Math.floor(income / 100));
+        updateDisplay();
+      }
+    }, 100);
+    
+    // Fever decay
+    setInterval(() => {
+      if (state.fever > 0 && !state.feverActive) {
+        state.fever = Math.max(0, state.fever - 1);
+        updateFeverDisplay();
+      }
+    }, 500);
+    
+    // Checks
+    setInterval(() => {
+      checkAchievements();
+      trySpawnBoss();
+      trySpawnEvent();
+    }, 1000);
+    
+    // Golden coin
+    setInterval(spawnGoldenCoin, 20000);
+    setTimeout(spawnGoldenCoin, 10000);
+    
+    // Autosave
+    setInterval(saveGame, 5000);
+  }
+  
+  init();
+</script>
+</body>
+</html>
