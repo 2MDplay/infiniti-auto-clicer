@@ -1,0 +1,1 @@
+# infiniti-auto-clicer
